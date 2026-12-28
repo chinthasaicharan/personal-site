@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Diamond Rush — Personal Site</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style/retro.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Background map canvas (blurred on non-play screens) -->
+      <canvas id="bg-canvas"></canvas>
+      <!-- Main game canvas -->
+      <canvas id="game-canvas"></canvas>
+      <!-- DOM UI overlays -->
+      <div id="ui-root"></div>
+      <!-- Keyboard hints (desktop) -->
+      <div id="keyboard-hints" aria-label="Keyboard controls">
+        <span class="hint-group">
+          <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+          <span class="hint-label">or</span>
+          <kbd>W</kbd><kbd>S</kbd><kbd>A</kbd><kbd>D</kbd>
+          <span class="hint-label">MOVE</span>
+        </span>
+        <span class="hint-group">
+          <kbd>Space</kbd>
+          <span class="hint-label">ACTION</span>
+        </span>
+        <span class="hint-group">
+          <kbd>Esc</kbd>
+          <span class="hint-label">MENU</span>
+        </span>
+      </div>
+      <!-- Touch controls (mobile) -->
+      <div id="touch-controls" aria-label="Touch controls">
+        <div class="dpad">
+          <button class="dpad-btn dpad-up"   data-dir="up"   aria-label="Up">▲</button>
+          <button class="dpad-btn dpad-left"  data-dir="left" aria-label="Left">◀</button>
+          <button class="dpad-btn dpad-center" aria-hidden="true"></button>
+          <button class="dpad-btn dpad-right" data-dir="right" aria-label="Right">▶</button>
+          <button class="dpad-btn dpad-down"  data-dir="down" aria-label="Down">▼</button>
+        </div>
+        <button class="action-btn" id="touch-action" aria-label="Action">OK</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

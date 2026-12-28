@@ -1,0 +1,56 @@
+{
+  "entries": [
+    {
+      "id": "entry-identity",
+      "world": "angkor",
+      "kind": "identity",
+      "title": "YOUR NAME",
+      "body": "Replace this with your name, tagline, and a short bio. Example: Full-stack engineer who loves building creative tools and exploring the intersection of design and code.",
+      "link": "mailto:you@example.com",
+      "unlockedByLevelId": "angkor-01"
+    },
+    {
+      "id": "entry-socials",
+      "world": "angkor",
+      "kind": "social",
+      "title": "FIND ME ONLINE",
+      "body": "GitHub, LinkedIn, Twitter/X, and any other links you want to share.",
+      "link": "https://github.com/yourusername",
+      "unlockedByLevelId": "angkor-02"
+    },
+    {
+      "id": "entry-project-1",
+      "world": "bavaria",
+      "kind": "project",
+      "title": "PROJECT ONE",
+      "body": "Replace with your first project. What it does, what tech stack you used, and what you learned building it.",
+      "link": "https://github.com/yourusername/project-one",
+      "unlockedByLevelId": "bavaria-01"
+    },
+    {
+      "id": "entry-project-2",
+      "world": "bavaria",
+      "kind": "project",
+      "title": "PROJECT TWO",
+      "body": "Replace with your second project. Highlight impact, scale, or interesting engineering challenges you solved.",
+      "link": "https://github.com/yourusername/project-two",
+      "unlockedByLevelId": "bavaria-02"
+    },
+    {
+      "id": "entry-job-1",
+      "world": "tibet",
+      "kind": "job",
+      "title": "COMPANY / ROLE",
+      "body": "Replace with your most recent or most significant role. Dates, responsibilities, and what you shipped.",
+      "unlockedByLevelId": "tibet-01"
+    },
+    {
+      "id": "entry-achievement-1",
+      "world": "tibet",
+      "kind": "achievement",
+      "title": "TOP ACHIEVEMENT",
+      "body": "Replace with your proudest professional or personal achievement. Keep it specific and memorable.",
+      "unlockedByLevelId": "tibet-02"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+/* ─── Reset & base ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --dr-black:   #0a0a0a;
+  --dr-dark:    #1a1a2e;
+  --dr-mid:     #16213e;
+  --dr-blue:    #0f3460;
+  --dr-gold:    #e2b96f;
+  --dr-diamond: #7ecfee;
+  --dr-red:     #e84545;
+  --dr-green:   #4caf50;
+  --dr-hint-bg: rgba(10,10,10,0.82);
+  --dr-hint-border: #e2b96f44;
+  --font-retro: 'Press Start 2P', monospace;
+  --controls-h: 88px;      /* height reserved for keyboard hints / touch pad */
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--dr-black);
+  color: var(--dr-gold);
+  font-family: var(--font-retro);
+}
+
+/* ─── App shell ─────────────────────────────────────────────────── */
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Canvases ──────────────────────────────────────────────────── */
+#bg-canvas,
+#game-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--controls-h));
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;   /* Firefox */
+  display: block;
+}
+
+#bg-canvas {
+  z-index: 0;
+  opacity: 0.35;
+  filter: blur(3px);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+/* During active level play the bg canvas is hidden */
+#bg-canvas.play-mode {
+  opacity: 0;
+  filter: none;
+}
+
+#game-canvas {
+  z-index: 1;
+}
+
+/* ─── DOM UI root ────────────────────────────────────────────────── */
+#ui-root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--controls-h));
+  z-index: 10;
+  pointer-events: none;   /* overlays set pointer-events: auto selectively */
+}
+
+/* ─── Keyboard hints (desktop) ──────────────────────────────────── */
+#keyboard-hints {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--controls-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--dr-hint-bg);
+  border-top: 2px solid var(--dr-hint-border);
+  padding: 0 16px;
+}
+
+.hint-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-label {
+  font-family: var(--font-retro);
+  font-size: 7px;
+  color: var(--dr-gold);
+  opacity: 0.75;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--dr-mid);
+  border: 2px solid var(--dr-gold);
+  border-bottom-width: 4px;
+  border-radius: 3px;
+  font-family: var(--font-retro);
+  font-size: 7px;
+  color: var(--dr-gold);
+  box-shadow: 0 2px 0 var(--dr-blue);
+  user-select: none;
+}
+
+kbd:active, kbd.pressed {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+/* ─── Touch controls (mobile) ───────────────────────────────────── */
+#touch-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--controls-h);
+  z-index: 100;
+  display: none;              /* shown via JS on touch devices */
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  background: var(--dr-hint-bg);
+  border-top: 2px solid var(--dr-hint-border);
+}
+
+#touch-controls.visible {
+  display: flex;
+}
+
+/* D-pad grid */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(3, 44px);
+  gap: 2px;
+}
+
+.dpad-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dr-mid);
+  border: 2px solid var(--dr-gold);
+  border-radius: 4px;
+  color: var(--dr-gold);
+  font-size: 14px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition: background 0.08s;
+}
+
+.dpad-btn:active, .dpad-btn.pressed {
+  background: var(--dr-blue);
+}
+
+.dpad-up     { grid-column: 2; grid-row: 1; }
+.dpad-left   { grid-column: 1; grid-row: 2; }
+.dpad-center { grid-column: 2; grid-row: 2; background: transparent; border-color: transparent; pointer-events: none; }
+.dpad-right  { grid-column: 3; grid-row: 2; }
+.dpad-down   { grid-column: 2; grid-row: 3; }
+
+/* Action button */
+.action-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--dr-blue);
+  border: 3px solid var(--dr-gold);
+  color: var(--dr-gold);
+  font-family: var(--font-retro);
+  font-size: 8px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #000;
+  transition: background 0.08s, transform 0.08s;
+}
+
+.action-btn:active {
+  background: var(--dr-diamond);
+  color: var(--dr-black);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #000;
+}
+
+/* ─── Responsive: swap hints ↔ touch controls ───────────────────── */
+/* Keyboard hints hidden on touch, shown on pointer devices */
+@media (hover: none) and (pointer: coarse) {
+  #keyboard-hints { display: none !important; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #touch-controls { display: none !important; }
+}
+
+/* ─── Utility: retro text styles ────────────────────────────────── */
+.retro-title {
+  font-family: var(--font-retro);
+  font-size: clamp(18px, 3vw, 36px);
+  color: var(--dr-gold);
+  text-shadow: 3px 3px 0 var(--dr-black), 0 0 20px var(--dr-diamond);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.retro-subtitle {
+  font-family: var(--font-retro);
+  font-size: clamp(8px, 1.2vw, 13px);
+  color: var(--dr-diamond);
+  letter-spacing: 1px;
+}
+
+.retro-body {
+  font-family: var(--font-retro);
+  font-size: clamp(7px, 1vw, 11px);
+  color: #ccc;
+  line-height: 1.8;
+}
+
+/* ─── Toast notification ─────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  background: var(--dr-hint-bg);
+  border: 2px solid var(--dr-gold);
+  padding: 10px 20px;
+  font-family: var(--font-retro);
+  font-size: 8px;
+  color: var(--dr-gold);
+  pointer-events: none;
+  animation: toast-in 0.2s ease, toast-out 0.3s ease 2.7s forwards;
+}
+
+@keyframes toast-in  { from { opacity: 0; top: 0; } to { opacity: 1; top: 16px; } }
+@keyframes toast-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ─── Overlay panel ──────────────────────────────────────────────── */
+.overlay-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 32px 24px 16px;
+  background: rgba(10,10,10,0.88);
+  pointer-events: auto;
+  overflow-y: auto;
+  gap: 16px;
+}
+
+/* ─── Mining animation tile ──────────────────────────────────────── */
+.mine-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  border: 3px solid var(--dr-gold);
+  image-rendering: pixelated;
+  transition: border-color 0.1s;
+}
+
+.mine-tile:hover { border-color: var(--dr-diamond); }
+
+.mine-tile .crack-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.mine-tile.cracking .crack-overlay { opacity: 1; }
+
+/* ─── HUD bar ────────────────────────────────────────────────────── */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,10,10,0.75);
+  border-bottom: 2px solid var(--dr-gold);
+  z-index: 20;
+  pointer-events: none;
+  font-family: var(--font-retro);
+  font-size: 8px;
+  color: var(--dr-gold);
+  gap: 16px;
+}
+
+.hud-hearts { color: var(--dr-red); }
+.hud-diamonds { color: var(--dr-diamond); }
+.hud-score   { color: var(--dr-gold); }
+.hud-time    { color: #aaa; }
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--dr-dark); }
+::-webkit-scrollbar-thumb { background: var(--dr-gold); border-radius: 0; }
